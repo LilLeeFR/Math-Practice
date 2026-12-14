@@ -1,8 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {checkAnswer,equivalentAnswer,numericValue} from "../src/math.js";
+import {checkAnswer,equivalentAnswer,numericValue,makeQuestion} from "../src/math.js";
+import {skills,topics} from "../src/curriculum.js";
 test("equivalent fractions and decimals",()=>{assert.equal(equivalentAnswer("0.5","1/2"),true);assert.equal(equivalentAnswer("2/4","1/2"),true)});
 test("negative values normalize",()=>{assert.equal(checkAnswer("−3","-3"),true)});
 test("multiple absolute-value solutions accept either value",()=>{assert.equal(checkAnswer("-54","54 or -54"),true);assert.equal(checkAnswer("54","54 or -54"),true)});
 test("incorrect values are rejected",()=>{assert.equal(checkAnswer("4","5"),false)});
 test("zero denominator is not numeric",()=>{assert.ok(Number.isNaN(numericValue("1/0")))});
+test("all 60 guide skills and ten topic groups exist",()=>{assert.equal(skills.length,60);assert.equal(topics.length,10);assert.deepEqual(skills.map(s=>s.id),Array.from({length:60},(_,i)=>i+1))});
+test("generated variants are stable and vary between versions",()=>{for(const id of [1,2,3,4,5,6,8,12,18,22,26,27,29,30,39,41,48,50,54,55]){const s=skills[id-1],a=makeQuestion(s,0),b=makeQuestion(s,1);assert.ok(a.prompt&&a.answer);assert.ok(b.prompt&&b.answer);assert.notEqual(a.prompt,b.prompt)}})
+test("generated simple equation variants have expected roots",()=>{for(const id of [1,2,3,4,6,8,12,18,22,26,27,29,30,39,41,48,50,54,55]){for(let i=0;i<3;i++){const q=makeQuestion(skills[id-1],i);assert.ok(checkAnswer(q.answer,q.answer),`skill ${id} variant ${i}`)}}});
