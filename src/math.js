@@ -13,7 +13,7 @@ export function makeQuestion(skill,variant=0){
  switch(id){
  case 1:{const d=n(2,12),a=n(20,70),delta=n(2,15);return q(`${a} - x/${d} = ${a+delta}`,formatNumber(-d*delta),"Subtract the constant, then multiply by the denominator.");}
  case 2:{const x=n(-8,8),a=n(3,9),b=n(1,5),c=n(-10,10),rhs=(a-b)*x+c;return q(`${a}x + ${c} = ${b}x + ${rhs}`,formatNumber(x),"Collect x-terms on one side and constants on the other.");}
- case 3:{const x=n(-5,8),a=n(2,5),b=n(1,4),c=n(-8,8),d=n(1,5),rhs=(a-b)*x+c+d;return q(`${a}(x + ${c}) - ${b}x + ${d} = ${rhs+a*c-c-d}`,formatNumber(x),"Distribute first, combine like terms, then isolate x.");}
+ case 3:{const x=n(-5,8),a=n(2,5),b=n(1,4),c=n(-8,8),d=n(1,5),rhs=(a-b)*x+c+d;return q(`${a}(x + ${c}) - ${b}x + ${d} = ${rhs+a*c-c}`,formatNumber(x),"Distribute first, combine like terms, then isolate x.");}
  case 4:{const den=n(2,8),x=n(-5,8),num=n(1,5),offset=n(1,6),rhs=num/den*(x+offset);return q(`(${num}/${den})(x + ${offset}) = ${formatNumber(rhs)}`,formatNumber(x),"Undo the outside fraction, then subtract the inside constant.");}
  case 5:{const x=n(-8,8),a=n(2,8),b=n(1,5),kind=variant%3;if(kind===0)return q(`${a}(x + ${b}) = ${a}x + ${a*b}`,"infinitely many","Both sides simplify to the same expression.");if(kind===1)return q(`${a}x + ${b} = ${a}x + ${b+1}`,"no solution","The variable terms cancel and leave a false statement.");return q(`${a}x + ${b} = ${a}(x - 1) + ${b+ a}`,"infinitely many","Both sides are equivalent.");}
  case 6:{const d=n(2,9),v=n(2,15);return q(`${v*d} = |x/${d}|`,`${v*d*d} or -${v*d*d}`,"Set the expression inside absolute value equal to both positive and negative values.");}
