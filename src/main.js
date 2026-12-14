@@ -9,7 +9,7 @@ let progress=safeStore.read(),active=1,screen="home",feedback="",typed="",splash
 let exam={started:false,index:0,answers:[],finished:false,score:0};
 let graphPoints=[];
 const EXAM_SIZE=20;
-function examQuestions(){return Array.from({length:EXAM_SIZE},(_,i)=>{const skill=skills[(i*3+Math.floor(i/2))%skills.length];return {skill,question:makeQuestion(skill,(i+1)%3)}})}
+function examQuestions(){return Array.from({length:EXAM_SIZE},(_,i)=>{const skill=skills[(i*7)%skills.length];return {skill,question:makeQuestion(skill,(i+1)%3)}})}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const empty=()=>({original:false,streak:0,mastered:false,attempts:0,challengeIndex:0});
 const p=id=>progress[id]||empty();
