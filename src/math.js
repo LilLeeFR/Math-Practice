@@ -12,8 +12,8 @@ export function makeQuestion(skill,variant=0){
  const q=(prompt,answer,explain)=>({prompt,answer:String(answer),explain,variant});
  switch(id){
  case 1:{const d=n(2,12),a=n(20,70),delta=n(2,15);return q(`${a} - x/${d} = ${a+delta}`,formatNumber(-d*delta),"Subtract the constant, then multiply by the denominator.");}
- case 2:{const x=n(-8,8),a=n(3,9),b=n(1,5),c=n(-10,10),rhs=(a-b)*x+c;return q(`${a}x + ${c} = ${b}x + ${(b*x+c)}`,formatNumber(x),"Collect x-terms on one side and constants on the other.");}
- case 3:{const x=n(-5,8),a=n(2,5),b=n(1,4),c=n(-8,8),d=n(1,5),rhs=(a-b)*x+c+d;return q(`${a}(x + ${c}) - ${b}x + ${d} = ${rhs+a*c}`,formatNumber(x),"Distribute first, combine like terms, then isolate x.");}
+ case 2:{const x=n(-8,8),a=n(3,9),b=n(1,5),c=n(-10,10),rhs=(a-b)*x+c;return q(`${a}x + ${c} = ${b}x + ${rhs}`,formatNumber(x),"Collect x-terms on one side and constants on the other.");}
+ case 3:{const x=n(-5,8),a=n(2,5),b=n(1,4),c=n(-8,8),d=n(1,5),rhs=(a-b)*x+c+d;return q(`${a}(x + ${c}) - ${b}x + ${d} = ${rhs+a*c-c-d}`,formatNumber(x),"Distribute first, combine like terms, then isolate x.");}
  case 4:{const den=n(2,8),x=n(-5,8),num=n(1,5),offset=n(1,6),rhs=num/den*(x+offset);return q(`(${num}/${den})(x + ${offset}) = ${formatNumber(rhs)}`,formatNumber(x),"Undo the outside fraction, then subtract the inside constant.");}
  case 5:{const x=n(-8,8),a=n(2,8),b=n(1,5),kind=variant%3;if(kind===0)return q(`${a}(x + ${b}) = ${a}x + ${a*b}`,"infinitely many","Both sides simplify to the same expression.");if(kind===1)return q(`${a}x + ${b} = ${a}x + ${b+1}`,"no solution","The variable terms cancel and leave a false statement.");return q(`${a}x + ${b} = ${a}(x - 1) + ${b+ a}`,"infinitely many","Both sides are equivalent.");}
  case 6:{const d=n(2,9),v=n(2,15);return q(`${v*d} = |x/${d}|`,`${v*d*d} or -${v*d*d}`,"Set the expression inside absolute value equal to both positive and negative values.");}
@@ -32,7 +32,7 @@ export function makeQuestion(skill,variant=0){
  case 54:{const a=n(2,12),b=n(2,12),e=n(2,4),f=n(1,3);const gcd=(x,y)=>y?gcd(y,x%y):x;return q(`Find the GCF of ${a*e}x^${e}y^${f+1} and ${b*e}x^${e+1}y^${f}.`,`${gcd(a*e,b*e)}x^${e}y^${f}`,"Take the greatest common factor of coefficients and lowest shared exponents.");}
  case 55:{const unit=n(2,9),qty=n(2,8);return q(`${unit*qty} dollars for ${qty} items. Find the unit rate.`,unit+" dollars per item","Divide total cost by number of items.");}
 
- case 7:{const x=n(5,18),a=n(2,8),b=n(2,7),c=n(2,8);const den1=x+a,den2=x-b;return q(` ${a}/(x + ${a}) = ${b}/(x - ${b})`.trim(),formatNumber((a*b+a*b)/(a-b)), "Cross multiply, solve the resulting linear equation, and check denominator restrictions.");}
+ case 7:{const a=n(2,8),rawB=n(2,7),b=rawB===a?rawB+1:rawB;return q(` ${a}/(x + ${a}) = ${b}/(x - ${b})`.trim(),formatNumber((a*b+a*b)/(a-b)), "Cross multiply, solve the resulting linear equation, and check denominator restrictions.");}
  case 9:{const x=n(-5,5),a=n(2,6),b=n(-8,8),test=x;const truth=a*test+b>0;return q(`Is x = ${test} a solution to ${a}x + (${b}) > 0? Answer yes or no.`,truth?"yes":"no","Substitute the proposed value, simplify, and check whether the inequality is true.");}
  case 10:{const v=n(-5,8),a=n(2,6),b=n(-8,8),c=n(-5,8);return q(`If x = ${v}, is ${a}x + (${b}) ≤ ${c}? Answer yes or no.`,a*v+b<=c?"yes":"no","Substitute the given value before comparing the two sides.");}
  case 11:{const lo=n(-8,1),hi=lo+n(3,9),shift=n(-5,5);return q(`${lo} < x + (${shift}) and x + (${shift}) ≤ ${hi}. Solve for x.`,`${lo-shift} < x ≤ ${hi-shift}`,"Subtract the same shift from all three parts of the compound inequality.");}
