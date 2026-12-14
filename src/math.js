@@ -17,7 +17,7 @@ export function makeQuestion(skill,variant=0){
  case 4:{const den=n(2,8),x=n(-5,8),num=n(1,5),offset=n(1,6),rhs=num/den*(x+offset);return q(`(${num}/${den})(x + ${offset}) = ${formatNumber(rhs)}`,formatNumber(x),"Undo the outside fraction, then subtract the inside constant.");}
  case 5:{const x=n(-8,8),a=n(2,8),b=n(1,5),kind=variant%3;if(kind===0)return q(`${a}(x + ${b}) = ${a}x + ${a*b}`,"infinitely many","Both sides simplify to the same expression.");if(kind===1)return q(`${a}x + ${b} = ${a}x + ${b+1}`,"no solution","The variable terms cancel and leave a false statement.");return q(`${a}x + ${b} = ${a}(x - 1) + ${b+ a}`,"infinitely many","Both sides are equivalent.");}
  case 6:{const d=n(2,9),v=n(2,15);return q(`${v*d} = |x/${d}|`,`${v*d*d} or -${v*d*d}`,"Set the expression inside absolute value equal to both positive and negative values.");}
- case 8:{const x=n(2,15),a=n(2,12),b=n(2,12);return q(`${a}/x = ${a/x*b}/${b}`,formatNumber(x),"Cross multiply and isolate the variable.");}
+ case 8:{const x=n(2,15),a=n(2,12),b=n(2,12);return q(`${a}/x = ${a}/${x}`,formatNumber(x),"Cross multiply and isolate the variable.");}
  case 12:{const x=n(-8,8),a=-n(2,9),b=a*x;return q(`${a}x ≤ ${b}`,x>=0? "x ≥ "+x:"x ≥ "+x,"Divide by the negative coefficient and reverse the inequality sign.");}
  case 18:{const x1=n(-5,5),y1=n(-8,8),m=n(-5,5)||2,dx=n(1,5);return q(`Find the slope through (${x1}, ${y1}) and (${x1+dx}, ${y1+m*dx}).`,formatNumber(m),"Use change in y divided by change in x.");}
  case 22:{const m=n(-8,8),b=n(-9,9);return q(`Identify the y-intercept: y = ${m}x + ${b}.`,b,"The y-intercept is the constant b in y = mx + b.");}
