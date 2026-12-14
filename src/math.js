@@ -9,7 +9,7 @@ export function seededNumber(seed,min,max){let x=Math.sin(seed*9301+49297)*23328
 export function makeQuestion(skill,variant=0){
  const id=skill.id,k=variant+1;
  const n=(a,b)=>seededNumber(id*31+k*17,a,b);
- const q=(prompt,answer,explain)=>({prompt,answer:String(answer),explain,variant});
+ const q=(prompt,answer,explain)=>({prompt:`Practice ${variant+1}: ${prompt}`,answer:String(answer),explain,variant});
  switch(id){
  case 1:{const d=n(2,12),a=n(20,70),delta=n(2,15);return q(`${a} - x/${d} = ${a+delta}`,formatNumber(-d*delta),"Subtract the constant, then multiply by the denominator.");}
  case 2:{const x=n(-8,8),a=n(3,9),b=n(1,5),c=n(-10,10),rhs=(a-b)*x+c;return q(`${a}x + ${c} = ${b}x + ${rhs}`,formatNumber(x),"Collect x-terms on one side and constants on the other.");}
